@@ -1,0 +1,16 @@
+{
+  "name": "lifeos",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "scripts": {
+    "start": "bash start.sh",
+    "dev:all": "bash start.sh",
+    "dev": "pnpm --dir apps/web dev",
+    "server:dev": "pnpm --dir apps/server dev",
+    "build": "pnpm --dir apps/web build",
+    "test": "pnpm --dir apps/web test",
+    "lint": "pnpm --dir apps/web lint",
+    "server:typecheck": "pnpm --dir apps/server typecheck"
+  }
+}
