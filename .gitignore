@@ -1,0 +1,60 @@
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.*
+.yarn/cache/
+.yarn/install-state.gz
+
+# Build output and framework caches
+dist/
+out/
+.next/
+.vinext/
+.turbo/
+.wrangler/
+.vercel/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Desktop/Rust build output
+target/
+src-tauri/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Logs and runtime files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.pid
+*.pid.lock
+
+# Local application data
+uploads/
+storage/
+*.sqlite
+*.sqlite3
+
+# Test and tooling artifacts
+playwright-report/
+test-results/
+.eslintcache
+.cache/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
