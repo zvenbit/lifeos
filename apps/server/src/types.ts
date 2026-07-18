@@ -1,6 +1,7 @@
 export type SyncOperation = "upsert" | "delete";
 
 export interface SyncChange {
+  changeId: string;
   id: string;
   entity: string;
   operation: SyncOperation;

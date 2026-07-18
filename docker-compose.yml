@@ -9,6 +9,12 @@ services:
       - "5432:5432"
     volumes:
       - lifeos-postgres:/var/lib/postgresql/data
+      - ./apps/server/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lifeos -d lifeos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   server:
     build: ./apps/server
@@ -16,10 +22,11 @@ services:
       PORT: 8787
       DATABASE_URL: postgres://lifeos:lifeos@postgres:5432/lifeos
       CORS_ORIGIN: http://localhost:3000
+      LIFEOS_API_TOKENS: ${LIFEOS_API_TOKENS:-local-development-token:local-user}
     ports:
       - "8787:8787"
     depends_on:
-      - postgres
-
+      postgres:
+        condition: service_healthy
 volumes:
   lifeos-postgres:

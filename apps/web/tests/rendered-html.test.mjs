@@ -19,6 +19,7 @@ test("server-renders the LifeOS dashboard", async () => {
   const html = await response.text();
   assert.match(html, /<title>LifeOS/);
   assert.match(html, /仪表盘/);
+  assert.match(html, /<p class="eyebrow">今天<\/p>/);
   assert.match(html, /工作管理/);
   assert.match(html, /任务管理/);
   assert.match(html, /生活管理/);
